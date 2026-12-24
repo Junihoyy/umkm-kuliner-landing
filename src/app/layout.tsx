@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Denk_One, Lexend, Poppins, Rock_Salt } from "next/font/google";
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 const lexend = Lexend({
@@ -45,7 +46,9 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans">
         <Navbar />
-        {children}
+        {/* flex-1 mendorong footer ke dasar layar di halaman yang pendek */}
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );

@@ -10,7 +10,7 @@ import Button from "@/components/ui/Button";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Tentang Kami", href: "/tentang-kami" },
-  { label: "Layanan", href: "/#layanan" },
+  { label: "Layanan", href: "/layanan" },
   { label: "Menu", href: "/menu-kami" },
   { label: "Contact", href: "/#kontak" },
 ];

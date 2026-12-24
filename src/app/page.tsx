@@ -1,4 +1,4 @@
-import Footer from "@/components/home/Footer";
+import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Layanan from "@/components/home/Layanan";
 import MenuFavorit from "@/components/home/MenuFavorit";
@@ -17,7 +17,6 @@ export default function Home() {
         <MenuReguler />
         <Testimoni />
       </main>
-      <Footer />
     </>
   );
 }

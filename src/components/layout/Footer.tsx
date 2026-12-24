@@ -16,7 +16,7 @@ const footerGroups = [
       { label: "Home", href: "/#home" },
       { label: "Tentang Kami", href: "/tentang-kami" },
       { label: "Menu", href: "/menu-kami" },
-      { label: "Layanan", href: "/#layanan" },
+      { label: "Layanan", href: "/layanan" },
       { label: "Kontak", href: "/#kontak" },
     ],
   },
@@ -24,7 +24,7 @@ const footerGroups = [
     title: "Informasi",
     links: [
       { label: "Menu Favorit", href: "/#menu" },
-      { label: "Layanan Catering", href: "/#layanan" },
+      { label: "Layanan Catering", href: "/layanan" },
       { label: "Cerita Pelanggan", href: "/#testimoni" },
       { label: "Pesan Sekarang", href: "/#kontak" },
     ],

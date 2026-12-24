@@ -5,11 +5,13 @@ export type MenuItem = {
   image: string;
   price?: string;
   description?: string;
+  category?: "Klasik" | "Bakso" | "Pangsit" | "Pedas";
 };
 
 export const menuFavorit: MenuItem[] = [
   {
     id: "bakso-komplit",
+    category: "Bakso",
     title: "Mie Ayam Bakso Komplit",
     shortTitle: "Bakso Komplit",
     image: "/images/mie-ayam-bakso-komplit.png",
@@ -18,6 +20,7 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "original",
+    category: "Klasik",
     title: "Mie Ayam Original",
     shortTitle: "Original Spesial",
     image: "/images/mie-ayam-original.png",
@@ -26,6 +29,7 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "jamur-spesial",
+    category: "Klasik",
     title: "Mie Ayam Jamur Spesial",
     shortTitle: "Jamur Spesial",
     image: "/images/mie-ayam-jamur-spesial.png",
@@ -34,6 +38,7 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "pedas-merapi",
+    category: "Pedas",
     title: "Mie Ayam Pedas Merapi",
     shortTitle: "Pedas Merapi",
     image: "/images/mie-ayam-pedas-merapi.png",
@@ -46,6 +51,7 @@ export const menuReguler: MenuItem[] = [
   ...menuFavorit,
   {
     id: "pangsit-goreng",
+    category: "Pangsit",
     title: "Mie Ayam Pangsit Goreng",
     shortTitle: "Pangsit Goreng",
     image: "/images/mie-ayam-pangsit-goreng.png",
@@ -53,6 +59,7 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "ceker",
+    category: "Klasik",
     title: "Mie Ayam Ceker",
     shortTitle: "Ceker",
     image: "/images/mie-ayam-ceker.png",
@@ -60,6 +67,7 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "bakso-beranak",
+    category: "Bakso",
     title: "Mie Ayam Bakso Beranak",
     shortTitle: "Bakso Beranak",
     image: "/images/mie-ayam-bakso-beranak.png",
@@ -67,6 +75,7 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "pangsit-rebus",
+    category: "Pangsit",
     title: "Mie Ayam Pangsit Rebus",
     shortTitle: "Pangsit Rebus",
     image: "/images/mie-ayam-pangsit-rebus.png",
