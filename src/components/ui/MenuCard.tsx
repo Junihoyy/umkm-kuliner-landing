@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { MenuItem } from "@/lib/data";
 import Button from "./Button";
+import { buildOrderUrl } from "@/lib/whatsapp";
 
 type MenuCardProps = {
   item: MenuItem;
@@ -76,7 +77,7 @@ export default function MenuCard({
 
           <div className="mt-auto pt-3 sm:pt-4">
             <Button
-              href="#kontak"
+              href={buildOrderUrl(item)}
               variant="dark"
               className="min-h-9 px-4 py-1.5 text-xs sm:min-h-10 sm:px-5 sm:text-sm"
             >
@@ -113,38 +114,53 @@ export default function MenuCard({
           sizes="(max-width: 640px) 40vw, (max-width: 1024px) 24vw, 230px"
           className="object-contain"
         />
-        <Image
-          src={item.image}
-          alt={item.title}
-          fill
-          sizes="(max-width: 640px) 36vw, (max-width: 1024px) 22vw, 210px"
-          className="object-contain"
-        />
+        {item.photo === "square" ? (
+          /* Foto persegi dipotong bulat dan diberi inset agar pas di dalam ring. */
+          <div className="absolute inset-[10%] overflow-hidden rounded-full">
+            <Image
+              src={item.image}
+              alt={item.title}
+              fill
+              sizes="(max-width: 640px) 32vw, (max-width: 1024px) 20vw, 190px"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width: 640px) 36vw, (max-width: 1024px) 22vw, 210px"
+            className="object-contain"
+          />
+        )}
       </div>
 
       <div>
         <h3 className="leading-tight">
           <span className="block text-xs font-medium text-neutral-900/70 sm:text-sm">
-            Mie Ayam
+            {item.eyebrow ?? "Mie Ayam"}
           </span>
           <span className="mt-0.5 block text-base font-bold text-neutral-900 sm:text-lg">
             {item.shortTitle}
           </span>
         </h3>
 
-        <div className="mt-2 flex items-center gap-1.5">
-          <Stars />
-          <span className="text-xs font-semibold text-neutral-900/80 sm:text-sm">
-            4.5
-          </span>
-        </div>
+        {item.rating !== null ? (
+          <div className="mt-2 flex items-center gap-1.5">
+            <Stars />
+            <span className="text-xs font-semibold text-neutral-900/80 sm:text-sm">
+              4.5
+            </span>
+          </div>
+        ) : null}
 
         <p className="mt-2 text-xl font-extrabold leading-none text-neutral-900 sm:text-2xl">
           {item.price}
         </p>
 
         <Button
-          href="#kontak"
+          href={buildOrderUrl(item)}
           variant="dark"
           className="mt-4 min-h-9 px-4 py-1.5 text-xs sm:min-h-10 sm:px-5 sm:text-sm"
         >

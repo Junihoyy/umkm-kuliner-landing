@@ -11,7 +11,7 @@ import Faq from "@/components/layanan/Faq";
 import { informasiRestoran } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Layanan | Lentera Rasa",
+  title: "Layanan",
   description:
     "Catering, ulang tahun, pernikahan, dan event dengan mie ayam Lentera Rasa. Lihat paket per porsi, ketentuan pesan, dan minta penawaran.",
 };

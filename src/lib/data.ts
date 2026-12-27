@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 export type MenuItem = {
   id: string;
   title: string;
@@ -5,13 +7,17 @@ export type MenuItem = {
   image: string;
   price?: string;
   description?: string;
-  category?: "Klasik" | "Bakso" | "Pangsit" | "Pedas";
+  /** Label kecil di atas nama. Default "Mie Ayam". */
+  eyebrow?: string;
+  /** null = sembunyikan bintang (mis. produk baru yang belum punya ulasan). */
+  rating?: number | null;
+  /** "square" = foto persegi yang perlu dipotong bulat oleh kartu. */
+  photo?: "circle" | "square";
 };
 
 export const menuFavorit: MenuItem[] = [
   {
     id: "bakso-komplit",
-    category: "Bakso",
     title: "Mie Ayam Bakso Komplit",
     shortTitle: "Bakso Komplit",
     image: "/images/mie-ayam-bakso-komplit.png",
@@ -20,7 +26,6 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "original",
-    category: "Klasik",
     title: "Mie Ayam Original",
     shortTitle: "Original Spesial",
     image: "/images/mie-ayam-original.png",
@@ -29,7 +34,6 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "jamur-spesial",
-    category: "Klasik",
     title: "Mie Ayam Jamur Spesial",
     shortTitle: "Jamur Spesial",
     image: "/images/mie-ayam-jamur-spesial.png",
@@ -38,7 +42,6 @@ export const menuFavorit: MenuItem[] = [
   },
   {
     id: "pedas-merapi",
-    category: "Pedas",
     title: "Mie Ayam Pedas Merapi",
     shortTitle: "Pedas Merapi",
     image: "/images/mie-ayam-pedas-merapi.png",
@@ -51,7 +54,6 @@ export const menuReguler: MenuItem[] = [
   ...menuFavorit,
   {
     id: "pangsit-goreng",
-    category: "Pangsit",
     title: "Mie Ayam Pangsit Goreng",
     shortTitle: "Pangsit Goreng",
     image: "/images/mie-ayam-pangsit-goreng.png",
@@ -59,7 +61,6 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "ceker",
-    category: "Klasik",
     title: "Mie Ayam Ceker",
     shortTitle: "Ceker",
     image: "/images/mie-ayam-ceker.png",
@@ -67,7 +68,6 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "bakso-beranak",
-    category: "Bakso",
     title: "Mie Ayam Bakso Beranak",
     shortTitle: "Bakso Beranak",
     image: "/images/mie-ayam-bakso-beranak.png",
@@ -75,11 +75,97 @@ export const menuReguler: MenuItem[] = [
   },
   {
     id: "pangsit-rebus",
-    category: "Pangsit",
     title: "Mie Ayam Pangsit Rebus",
     shortTitle: "Pangsit Rebus",
     image: "/images/mie-ayam-pangsit-rebus.png",
     price: "Rp 14.000",
+  },
+];
+
+/* Harga di bawah ini contoh. Sesuaikan dengan harga asli. */
+export const menuPelengkap: MenuItem[] = [
+  {
+    id: "pangsit-goreng-satuan",
+    title: "Pangsit Goreng",
+    shortTitle: "Pangsit Goreng",
+    eyebrow: "Isi 3 pcs",
+    image: "/images/menu-pangsit-goreng.png",
+    price: "Rp 8.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "ceker-kecap",
+    title: "Ceker Kecap",
+    shortTitle: "Ceker Kecap",
+    eyebrow: "Porsi",
+    image: "/images/menu-ceker-kecap.png",
+    price: "Rp 7.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "bakso-halus",
+    title: "Bakso Halus",
+    shortTitle: "Bakso Halus",
+    eyebrow: "Isi 3 pcs",
+    image: "/images/menu-bakso-halus.png",
+    price: "Rp 7.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "tahu-bakso",
+    title: "Tahu Bakso",
+    shortTitle: "Tahu Bakso",
+    eyebrow: "Isi 2 pcs",
+    image: "/images/menu-tahu-bakso.png",
+    price: "Rp 8.000",
+    photo: "square",
+    rating: null,
+  },
+];
+
+export const menuMinuman: MenuItem[] = [
+  {
+    id: "es-teh-manis",
+    title: "Es Teh Manis",
+    shortTitle: "Es Teh Manis",
+    eyebrow: "Dingin",
+    image: "/images/menu-es-teh-manis.png",
+    price: "Rp 5.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "es-jeruk",
+    title: "Es Jeruk",
+    shortTitle: "Es Jeruk",
+    eyebrow: "Dingin",
+    image: "/images/menu-es-jeruk.png",
+    price: "Rp 7.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "teh-manis-hangat",
+    title: "Teh Manis Hangat",
+    shortTitle: "Teh Manis Hangat",
+    eyebrow: "Hangat",
+    image: "/images/menu-teh-hangat.png",
+    price: "Rp 4.000",
+    photo: "square",
+    rating: null,
+  },
+  {
+    id: "es-kopi-susu",
+    title: "Es Kopi Susu",
+    shortTitle: "Es Kopi Susu",
+    eyebrow: "Dingin",
+    image: "/images/menu-es-kopi-susu.png",
+    price: "Rp 8.000",
+    photo: "square",
+    rating: null,
   },
 ];
 
@@ -170,15 +256,19 @@ export const testimoni = [
 ];
 
 export const informasiRestoran = [
-  { label: "Setiap Hari", value: "10.00 – 21.00 WIB", icon: "/images/icon-clock.svg" },
+  {
+    label: siteConfig.hours.label,
+    value: siteConfig.hours.value,
+    icon: "/images/icon-clock.svg",
+  },
   {
     label: "Alamat",
-    value: "Jl. Kenangan No. 12, Bandung",
+    value: siteConfig.address,
     icon: "/images/icon-location.svg",
   },
   {
     label: "Kontak",
-    value: "0845-1923-7654",
+    value: siteConfig.phoneDisplay,
     icon: "/images/icon-phone.svg",
   },
 ];

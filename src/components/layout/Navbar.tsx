@@ -12,7 +12,7 @@ const navLinks = [
   { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "Layanan", href: "/layanan" },
   { label: "Menu", href: "/menu-kami" },
-  { label: "Contact", href: "/#kontak" },
+  { label: "Kontak", href: "/contact" },
 ];
 
 const ctaHref = "/menu-kami";

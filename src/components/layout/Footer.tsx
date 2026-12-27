@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { informasiRestoran } from "@/lib/data";
+import { siteConfig } from "@/config/site";
 
 async function CopyrightYear() {
   "use cache";
@@ -17,7 +18,7 @@ const footerGroups = [
       { label: "Tentang Kami", href: "/tentang-kami" },
       { label: "Menu", href: "/menu-kami" },
       { label: "Layanan", href: "/layanan" },
-      { label: "Kontak", href: "/#kontak" },
+      { label: "Kontak", href: "/contact" },
     ],
   },
   {
@@ -26,17 +27,17 @@ const footerGroups = [
       { label: "Menu Favorit", href: "/#menu" },
       { label: "Layanan Catering", href: "/layanan" },
       { label: "Cerita Pelanggan", href: "/#testimoni" },
-      { label: "Pesan Sekarang", href: "/#kontak" },
+      { label: "Pesan Sekarang", href: "/menu-kami" },
     ],
   },
 ];
 
-// Ganti href dengan akun sosial media aslimu.
+// Ubah akun sosial media di config/site.ts.
 const socialLinks = [
-  { name: "Facebook", src: "/images/social-facebook.svg", href: "https://www.facebook.com" },
-  { name: "Instagram", src: "/images/social-instagram.svg", href: "https://www.instagram.com" },
-  { name: "Twitter", src: "/images/social-twitter.svg", href: "https://x.com" },
-  { name: "YouTube", src: "/images/social-youtube.svg", href: "https://www.youtube.com" },
+  { name: "Facebook", src: "/images/social-facebook.svg", href: siteConfig.social.facebook },
+  { name: "Instagram", src: "/images/social-instagram.svg", href: siteConfig.social.instagram },
+  { name: "Twitter", src: "/images/social-twitter.svg", href: siteConfig.social.twitter },
+  { name: "YouTube", src: "/images/social-youtube.svg", href: siteConfig.social.youtube },
 ];
 
 const [jamBuka, alamat, kontak] = informasiRestoran;
@@ -133,7 +134,7 @@ export default function Footer() {
               <ul className="mt-5 space-y-3 text-sm text-neutral-soft sm:text-base">
                 <li>
                   <a
-                    href={`tel:+62${kontak.value.replace(/\D/g, "").replace(/^0/, "")}`}
+                    href={`tel:+${siteConfig.whatsapp}`}
                     className="transition hover:text-white hover:underline hover:underline-offset-4"
                   >
                     {kontak.value}

@@ -1,118 +1,83 @@
 # Lentera Rasa
 
-Website restoran Lentera Rasa, dibuat dengan Next.js. Proyek ini menampilkan
-informasi restoran, menu mie ayam, layanan, cerita, testimoni, dan pilihan
-aplikasi pesan-antar.
+Website restoran mie ayam: beranda, tentang kami, menu, layanan catering, dan kontak.
+Proyek portofolio UI/UX dan frontend. Desain dan kode dikerjakan sendiri.
 
-## Fitur
+*A responsive restaurant website built with Next.js, Tailwind CSS and TypeScript. Portfolio project, all content is placeholder.*
 
-- Halaman utama dengan informasi restoran, menu pilihan, layanan, dan testimoni.
-- Halaman menu untuk melihat pilihan mie ayam.
-- Halaman tentang restoran, nilai, cerita, dan layanan pesan-antar.
-- Tampilan responsif untuk perangkat desktop dan mobile.
-- Konten menu dan informasi restoran dikelola di `src/lib/data.ts`.
+![Tampilan beranda](docs/screenshots/home.png)
+
+> Semua data (menu, harga, testimoni, alamat, nomor telepon, angka catering) adalah **contoh**. Restoran ini fiktif. Beberapa foto dibuat dengan AI.
+
+## Halaman
+
+| Halaman | Rute | Isi singkat |
+|---|---|---|
+| Beranda | `/` | Hero, menu favorit & reguler, layanan, testimoni berjalan |
+| Tentang Kami | `/tentang-kami` | Cerita, video, nilai, statistik, linimasa, proses memasak |
+| Menu | `/menu-kami` | 16 menu dalam 3 kategori dengan navigasi menempel (scroll-spy) |
+| Layanan | `/layanan` | Paket catering per porsi, ketentuan, form permintaan penawaran |
+| Kontak | `/kontak` | Info, peta, form pesan, FAQ |
+
+## Fitur yang layak dilihat
+
+- **Pesan lewat WhatsApp:** tombol "Pesan Sekarang" membuka WhatsApp dengan nama menu dan harga sudah terisi. Tanpa backend.
+- **Form catering:** validasi sendiri, perkiraan tanggal paling cepat otomatis menyesuaikan jumlah porsi (H-1 sampai H-7), lalu mengirim ringkasan ke WhatsApp.
+- **Navigasi menu menempel:** tab kategori mengikuti posisi scroll memakai `IntersectionObserver`.
+- **Testimoni dua baris:** bergerak berlawanan arah, berhenti saat di-hover, dan mengikuti `prefers-reduced-motion`.
+- **Satu sumber data:** brand, kontak, dan angka catering dipusatkan di `config/site.ts`, `lib/data.ts`, dan `lib/catering.ts`.
+- **Aksesibilitas:** landmark dan heading berurutan, `aria-current`, FAQ memakai `<details>`, pesan error form dibacakan (`role="alert"`), fokus terlihat.
 
 ## Teknologi
 
-- [Next.js](https://nextjs.org/) 16 dengan App Router
-- [React](https://react.dev/) 19
-- [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) 4
-- [ESLint](https://eslint.org/)
+Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, `next/font`, `next/image`.
 
-## Persyaratan
+## Menjalankan di lokal
 
-- [Node.js](https://nodejs.org/) 20.9 atau lebih baru
-- npm
+Butuh Node.js 20 atau lebih baru.
 
-## Menjalankan secara lokal
-
-1. Clone repository:
-
-   ```bash
-   git clone https://github.com/USERNAME/REPOSITORY.git
-   cd REPOSITORY
-   ```
-
-   Ganti URL dan nama folder dengan alamat repository yang sebenarnya.
-
-2. Pasang dependency:
-
-   ```bash
-   npm install
-   ```
-
-3. Jalankan server pengembangan:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Buka [http://localhost:3000](http://localhost:3000).
-
-Saat ini aplikasi tidak memerlukan file `.env` untuk dijalankan secara lokal.
-
-## Perintah yang tersedia
-
-| Perintah | Kegunaan |
-| --- | --- |
-| `npm run dev` | Menjalankan server pengembangan |
-| `npm run lint` | Menjalankan ESLint |
-| `npm run build` | Membuat build produksi |
-| `npm run start` | Menjalankan build produksi |
-
-Untuk menjalankan `npm run start`, buat build terlebih dahulu dengan
-`npm run build`.
-
-## Struktur proyek
-
-```text
-src/
-├── app/                 # Halaman dan layout Next.js
-├── components/
-│   ├── home/            # Komponen halaman utama
-│   ├── layout/          # Navigasi dan komponen layout
-│   ├── tentang-kami/    # Komponen halaman tentang kami
-│   └── ui/              # Komponen UI bersama
-└── lib/
-    └── data.ts          # Data menu, layanan, testimoni, dan restoran
-public/
-└── images/              # Gambar dan ikon
+```bash
+git clone https://github.com/USERNAME/lentera-rasa.git
+cd lentera-rasa
+npm install
+npm run dev
 ```
 
-Rute utama:
+Buka <http://localhost:3000>. Perintah lain: `npm run build`, `npm run lint`.
 
-- `/` — halaman utama
-- `/menu-kami` — daftar menu
-- `/tentang-kami` — informasi tentang restoran
+## Struktur folder
 
-## Berkontribusi
+```
+src/
+├─ app/                 rute halaman (page.tsx per halaman) dan layout.tsx
+├─ components/
+│  ├─ layout/           Navbar, Footer
+│  ├─ ui/               Button, MenuCard
+│  └─ home | tentang-kami | menu-kami | layanan | kontak/   komponen per halaman
+├─ config/site.ts       data brand: nama, kontak, jam buka, sosial media
+└─ lib/                 data.ts (menu, testimoni), catering.ts, whatsapp.ts
+public/images/          aset gambar
+docs/                   studi kasus dan screenshot
+```
 
-Kontribusi, laporan bug, dan saran pengembangan sangat terbuka.
+## Menyesuaikan data
 
-1. Fork repository ini.
-2. Buat branch untuk perubahan Anda:
+1. Ubah nama, nomor WhatsApp, alamat, dan akun sosial di `src/config/site.ts`.
+2. Ubah menu dan harga di `src/lib/data.ts`.
+3. Ubah paket dan angka catering di `src/lib/catering.ts` dan `src/components/layanan/`.
 
-   ```bash
-   git checkout -b feat/nama-perubahan
-   ```
+## Catatan
 
-3. Pasang dependency dan jalankan aplikasi secara lokal.
-4. Pastikan pemeriksaan berikut berhasil:
+- Belum ada backend. Form mengirim ke WhatsApp, bukan menyimpan data.
+- Video di halaman Tentang Kami masih placeholder (`VIDEO_ID` di `StoryVideo.tsx`).
+- Hasil audit Lighthouse akan ditambahkan setelah deploy.
 
-   ```bash
-   npm run lint
-   npm run build
-   ```
+## Rencana
 
-5. Commit perubahan Anda dan buka Pull Request dengan ringkasan serta alasan
-   perubahan. Untuk laporan bug, sertakan langkah reproduksi dan tangkapan layar
-   bila relevan.
+- Keranjang sederhana yang membuat satu pesan WhatsApp untuk banyak menu
+- Metadata SEO (Open Graph, JSON-LD Restaurant, sitemap)
+- Versi bahasa Inggris
 
-## Lisensi dan aset
+## Lisensi
 
-Lisensi proyek belum ditentukan dan belum tersedia file `LICENSE`. Sebelum
-repository dipublikasikan sebagai open source, tambahkan lisensi yang sesuai
-dengan izin pemilik proyek. Pastikan juga hak penggunaan gambar, logo, font,
-dan aset lain telah diperiksa; lisensi kode saja belum tentu mencakup aset
-pihak ketiga.
+Kode: MIT. Foto dan ilustrasi hanya untuk keperluan portofolio ini.

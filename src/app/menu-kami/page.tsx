@@ -1,33 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import MenuGrid from "@/components/menu-kami/MenuGrid";
-import Layanan from "@/components/home/Layanan";
-import Testimoni from "@/components/home/Testimoni";
+import MenuNav from "@/components/menu-kami/MenuNav";
+import MenuSection from "@/components/menu-kami/MenuSection";
+import MenuCta from "@/components/menu-kami/MenuCta";
+import { menuReguler, menuPelengkap, menuMinuman } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Menu Kami | Lentera Rasa",
+  title: "Menu Kami",
   description:
-    "Daftar menu mie ayam Lentera Rasa: klasik, bakso, pangsit, dan pedas, disajikan hangat dengan rasa khas.",
+    "Menu lengkap Lentera Rasa: mie ayam, pelengkap, dan minuman. Disajikan hangat dengan rasa khas.",
 };
+
+const tabs = [
+  { id: "mie-ayam", label: "Mie Ayam", count: menuReguler.length },
+  { id: "pelengkap", label: "Pelengkap", count: menuPelengkap.length },
+  { id: "minuman", label: "Minuman", count: menuMinuman.length },
+];
 
 export default function MenuKamiPage() {
   return (
     <main>
       <section
         aria-labelledby="menu-title"
-        className="relative isolate mt-[104px] flex h-[360px] items-center justify-center overflow-hidden bg-chocolate sm:mt-[112px] sm:h-[420px] lg:mt-[135px] lg:h-[460px]"
+        className="relative isolate mt-[104px] flex h-[420px] items-center justify-center overflow-hidden sm:mt-[112px] sm:h-[480px] lg:mt-[135px] lg:h-[549px]"
       >
-        {/* Dekorasi lingkaran, tanpa file gambar tambahan */}
-        <div
+        <Image
+          src="/images/menu-hero.png"
+          alt=""
           aria-hidden="true"
-          className="absolute -left-24 -top-24 -z-10 size-[320px] rounded-full bg-brand-orange/25 sm:size-[420px]"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-32 -right-20 -z-10 size-[360px] rounded-full bg-brand-orange sm:size-[480px]"
-        />
+        <div aria-hidden="true" className="absolute inset-0 bg-chocolate/75" />
 
-        <div className="mx-auto flex w-full max-w-[760px] flex-col items-center px-5 text-center sm:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center px-5 text-center sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-4 text-sm sm:mb-5">
             <ol className="flex items-center justify-center gap-2 text-white/70">
               <li>
@@ -49,15 +58,36 @@ export default function MenuKamiPage() {
             Menu Kami
           </h1>
           <p className="mt-4 max-w-[557px] text-pretty text-sm leading-6 text-neutral-soft sm:mt-5 sm:text-base sm:leading-7 lg:text-xl">
-            Dari yang klasik sampai yang pedas, semua dimasak dengan bahan
-            segar dan bumbu khas kami.
+            Mie ayam, pelengkap, dan minuman. Semua dimasak segar dan disajikan
+            hangat setiap hari.
           </p>
         </div>
       </section>
 
-      <MenuGrid />
-      <Layanan />
-      <Testimoni />
+      <MenuNav tabs={tabs} />
+
+      <MenuSection
+        id="mie-ayam"
+        title="Mie Ayam"
+        subtitle="Dari resep klasik sampai yang pedas menggigit."
+        items={menuReguler}
+        note="Sambal dikemas terpisah, silakan minta sesuai selera."
+      />
+      <MenuSection
+        id="pelengkap"
+        title="Pelengkap"
+        subtitle="Teman makan mie ayam yang bikin porsi makin lengkap."
+        items={menuPelengkap}
+        tone="cream"
+      />
+      <MenuSection
+        id="minuman"
+        title="Minuman"
+        subtitle="Segar atau hangat, pas untuk menemani kuah gurih."
+        items={menuMinuman}
+      />
+
+      <MenuCta />
     </main>
   );
 }

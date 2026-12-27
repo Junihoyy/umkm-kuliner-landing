@@ -1,4 +1,6 @@
-import { informasiRestoran } from "@/lib/data";
+import { WA_NUMBER, buildWaUrl } from "@/lib/whatsapp";
+
+export { WA_NUMBER, buildWaUrl };
 
 /**
  * Satu sumber angka untuk seluruh halaman Layanan (tabel ketentuan, form, FAQ).
@@ -39,13 +41,6 @@ export const formatPenyajian: FormatPenyajian[] = [
   { value: "prasmanan", label: "Prasmanan", minPorsi: 40 },
   { value: "stan", label: "Stan mie live", minPorsi: 100 },
 ];
-
-const kontak = informasiRestoran[2];
-export const WA_NUMBER = `62${kontak.value.replace(/\D/g, "").replace(/^0/, "")}`;
-
-export function buildWaUrl(message: string): string {
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-}
 
 export function formatRupiah(value: number): string {
   return `Rp ${new Intl.NumberFormat("id-ID").format(value)}`;
