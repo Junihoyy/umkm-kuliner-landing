@@ -104,7 +104,7 @@ export default function GrowthStats() {
 
         <div className="relative mx-auto aspect-[451/595] w-full max-w-[451px] overflow-hidden rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)] lg:max-w-none">
           <Image
-            src="/images/about-story-storefront.png"
+            src="/images/about/about-story-storefront.png"
             alt="Tim Lentera Rasa melayani pelanggan di restoran"
             fill
             sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 40vw, 451px"

@@ -34,10 +34,10 @@ const footerGroups = [
 
 // Ubah akun sosial media di config/site.ts.
 const socialLinks = [
-  { name: "Facebook", src: "/images/social-facebook.svg", href: siteConfig.social.facebook },
-  { name: "Instagram", src: "/images/social-instagram.svg", href: siteConfig.social.instagram },
-  { name: "Twitter", src: "/images/social-twitter.svg", href: siteConfig.social.twitter },
-  { name: "YouTube", src: "/images/social-youtube.svg", href: siteConfig.social.youtube },
+  { name: "Facebook", src: "/images/icons/social-facebook.svg", href: siteConfig.social.facebook },
+  { name: "Instagram", src: "/images/icons/social-instagram.svg", href: siteConfig.social.instagram },
+  { name: "Twitter", src: "/images/icons/social-twitter.svg", href: siteConfig.social.twitter },
+  { name: "YouTube", src: "/images/icons/social-youtube.svg", href: siteConfig.social.youtube },
 ];
 
 const [jamBuka, alamat, kontak] = informasiRestoran;
@@ -59,7 +59,7 @@ export default function Footer() {
             >
               <span className="absolute left-0 top-0 h-[95px] w-[73px] overflow-hidden">
                 <Image
-                  src="/images/logo-lentera-rasa.png"
+                  src="/images/brand/logo-lentera-rasa.png"
                   alt=""
                   aria-hidden="true"
                   width={1024}
@@ -69,7 +69,7 @@ export default function Footer() {
               </span>
               <span className="absolute left-[73px] top-[22px] h-[51px] w-[177px] overflow-hidden">
                 <Image
-                  src="/images/logo-lentera-rasa-wordmark.png"
+                  src="/images/brand/logo-lentera-rasa-wordmark.png"
                   alt=""
                   aria-hidden="true"
                   width={1024}

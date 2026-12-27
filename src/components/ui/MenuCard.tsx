@@ -107,7 +107,7 @@ export default function MenuCard({
     >
       <div className="absolute -right-[16%] top-0 z-10 aspect-square w-[82%] -translate-y-[40%]">
         <Image
-          src="/images/menu-photo-ring.svg"
+          src="/images/ui/menu-photo-ring.svg"
           alt=""
           aria-hidden="true"
           fill

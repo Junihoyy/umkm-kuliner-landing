@@ -2,25 +2,25 @@ import Image from "next/image";
 
 const storyPhotos = [
   {
-    src: "/images/about-story-storefront.png",
+    src: "/images/about/about-story-storefront.png",
     alt: "Tampak depan restoran Lentera Rasa",
     position:
       "left-0 top-0 w-[52%] rounded-bl-[48px] rounded-tr-[48px] sm:rounded-bl-[64px] sm:rounded-tr-[64px] lg:rounded-bl-[80px] lg:rounded-tr-[80px]",
   },
   {
-    src: "/images/about-story-chicken-noodles.png",
+    src: "/images/about/about-story-chicken-noodles.png",
     alt: "Semangkuk mie ayam khas Lentera Rasa",
     position:
       "left-[56%] top-[12%] w-[38%] rounded-br-[36px] rounded-tl-[36px] sm:rounded-br-[52px] sm:rounded-tl-[52px] lg:rounded-br-[80px] lg:rounded-tl-[80px]",
   },
   {
-    src: "/images/about-story-mushroom-noodles.png",
+    src: "/images/about/about-story-mushroom-noodles.png",
     alt: "Mie ayam jamur dengan topping pilihan",
     position:
       "left-[6%] top-[50.4%] w-[38%] rounded-br-[36px] rounded-tl-[36px] sm:rounded-br-[52px] sm:rounded-tl-[52px] lg:rounded-br-[80px] lg:rounded-tl-[80px]",
   },
   {
-    src: "/images/about-story-restaurant-team.png",
+    src: "/images/about/about-story-restaurant-team.png",
     alt: "Tim Lentera Rasa melayani pelanggan di restoran",
     position:
       "left-[48%] top-[50.4%] w-[52%] rounded-bl-[48px] rounded-tr-[48px] sm:rounded-bl-[64px] sm:rounded-tr-[64px] lg:rounded-bl-[80px] lg:rounded-tr-[80px]",

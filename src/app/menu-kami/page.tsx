@@ -26,7 +26,7 @@ export default function MenuKamiPage() {
         className="relative isolate mt-[104px] flex h-[420px] items-center justify-center overflow-hidden sm:mt-[112px] sm:h-[480px] lg:mt-[135px] lg:h-[549px]"
       >
         <Image
-          src="/images/menu-hero.png"
+          src="/images/heroes/menu-hero.png"
           alt=""
           aria-hidden="true"
           fill

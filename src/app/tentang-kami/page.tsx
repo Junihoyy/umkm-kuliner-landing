@@ -24,7 +24,7 @@ export default function TentangKamiPage() {
         className="relative isolate mt-[104px] flex h-[420px] items-center justify-center overflow-hidden sm:mt-[112px] sm:h-[480px] lg:mt-[135px] lg:h-[549px]"
       >
         <Image
-          src="/images/c3d11dc913305957e61bb281a8f49b1fa0b68bbb.png"
+          src="/images/brand/logo-sheet.png"
           alt=""
           aria-hidden="true"
           fill

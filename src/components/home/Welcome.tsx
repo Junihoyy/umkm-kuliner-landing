@@ -50,7 +50,7 @@ export default function Welcome() {
         </div>
 
         <Image
-          src="/images/section-wave.svg"
+          src="/images/ui/section-wave.svg"
           alt=""
           aria-hidden="true"
           width={627}

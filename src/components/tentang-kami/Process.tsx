@@ -4,25 +4,25 @@ const steps = [
   {
     title: "Bahan Segar Pilihan",
     description: "Ayam, sayur, dan bumbu dipilih segar setiap pagi.",
-    image: "/images/proses-bahan.png",
+    image: "/images/about/proses-bahan.png",
     alt: "Bahan segar untuk mie ayam: ayam, sawi, bawang, dan telur",
   },
   {
     title: "Mie Dibuat Setiap Hari",
     description: "Mie direbus pas matang agar kenyal dan tidak lembek.",
-    image: "/images/proses-mie.png",
+    image: "/images/about/proses-mie.png",
     alt: "Mie kuning segar yang baru diangkat dari rebusan",
   },
   {
     title: "Kuah Direbus Perlahan",
     description: "Kaldu ayam dimasak pelan hingga gurihnya meresap.",
-    image: "/images/proses-kuah.png",
+    image: "/images/about/proses-kuah.png",
     alt: "Panci besar berisi kaldu ayam yang mengepul",
   },
   {
     title: "Disajikan Hangat",
     description: "Setiap mangkuk dirakit saat dipesan, langsung ke mejamu.",
-    image: "/images/proses-sajian.png",
+    image: "/images/about/proses-sajian.png",
     alt: "Semangkuk mie ayam hangat siap disajikan",
   },
 ];

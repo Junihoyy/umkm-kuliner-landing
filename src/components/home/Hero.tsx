@@ -20,9 +20,9 @@ const particles = [
 ];
 
 const customers = [
-  "/images/pelanggan-1.png",
-  "/images/pelanggan-2.png",
-  "/images/pelanggan-3.png",
+  "/images/home/pelanggan-1.png",
+  "/images/home/pelanggan-2.png",
+  "/images/home/pelanggan-3.png",
 ];
 
 export default function Hero() {
@@ -68,7 +68,7 @@ export default function Hero() {
               </p>
               <div className="mt-1 flex items-center gap-2">
                 <Image
-                  src="/images/icon-star.svg"
+                  src="/images/icons/icon-star.svg"
                   alt=""
                   aria-hidden="true"
                   width={20}
@@ -99,7 +99,7 @@ export default function Hero() {
 
           <div className="absolute inset-[2%] overflow-hidden rounded-full lg:overflow-visible">
             <Image
-              src="/images/hero-mie-ayam.png"
+              src="/images/home/hero-mie-ayam.png"
               alt="Semangkuk mie ayam hangat dengan topping ayam, sayuran, dan telur"
               fill
               priority

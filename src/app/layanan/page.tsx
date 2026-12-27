@@ -26,7 +26,7 @@ export default function LayananPage() {
         className="relative isolate mt-[104px] flex h-[420px] items-center justify-center overflow-hidden sm:mt-[112px] sm:h-[480px] lg:mt-[135px] lg:h-[549px]"
       >
         <Image
-          src="/images/layanan-hero.png"
+          src="/images/heroes/layanan-hero.png"
           alt=""
           aria-hidden="true"
           fill

@@ -8,7 +8,7 @@ import { formatRupiah, MIN_PORSI } from "@/lib/catering";
 const packages = [
   {
     name: "Paket Hemat",
-    image: "/images/paket-hemat.png",
+    image: "/images/layanan/paket-hemat.png",
     alt: "Semangkuk mie ayam original dengan es teh manis, sambal, dan kerupuk",
     price: 15000,
     cocok: "Rapat, arisan, dan makan siang tim",
@@ -21,7 +21,7 @@ const packages = [
   },
   {
     name: "Paket Komplit",
-    image: "/images/paket-komplit.png",
+    image: "/images/layanan/paket-komplit.png",
     alt: "Mie ayam bakso komplit dengan dua pangsit goreng dan es teh manis",
     price: 22000,
     cocok: "Acara kantor dan syukuran keluarga",
@@ -35,7 +35,7 @@ const packages = [
   },
   {
     name: "Paket Spesial",
-    image: "/images/paket-spesial.png",
+    image: "/images/layanan/paket-spesial.png",
     alt: "Mie ayam dengan pangsit goreng, ceker, dan es jeruk",
     price: 28000,
     cocok: "Ulang tahun, pernikahan, dan event",

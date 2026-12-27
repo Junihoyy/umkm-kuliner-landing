@@ -25,7 +25,7 @@ export default function StoryVideo() {
       ) : (
         <>
           <Image
-            src="/images/about-video-thumbnail.png"
+            src="/images/about/about-video-thumbnail.png"
             alt=""
             aria-hidden="true"
             fill

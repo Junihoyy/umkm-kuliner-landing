@@ -26,7 +26,7 @@ function BrandLogo() {
     >
       <span className="relative h-[62px] w-[48px] overflow-hidden sm:h-[76px] sm:w-[60px]">
         <Image
-          src="/images/logo-lentera-rasa.png"
+          src="/images/brand/logo-lentera-rasa.png"
           alt=""
           aria-hidden="true"
           width={1024}
@@ -37,7 +37,7 @@ function BrandLogo() {
       </span>
       <span className="relative h-10 w-[130px] overflow-hidden sm:h-[50px] sm:w-[155px]">
         <Image
-          src="/images/logo-lentera-rasa.png"
+          src="/images/brand/logo-lentera-rasa.png"
           alt=""
           aria-hidden="true"
           width={1024}
